@@ -1,0 +1,909 @@
+/* =========================================
+   1. ZÁKLADNÍ NASTAVENÍ A PROMĚNNÉ
+   ========================================= */
+:root {
+    --primary-color: #007bff;       /* Moderní modrá */
+    --secondary-color: #6c5ce7;     /* Fialový akcent */
+    --dark-bg: #0f172a;             /* Tmavé pozadí (Deep Blue/Grey) */
+    --card-bg: #1e293b;             /* Světlejší tmavá pro karty */
+    --text-color: #f1f5f9;          /* Světlá pro text */
+    --text-muted: #94a3b8;          /* Šedá pro vedlejší text */
+    --gradient: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    --transition: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--dark-bg);
+    color: var(--text-color);
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* =========================================
+   2. NAVIGACE (NAVBAR)
+   ========================================= */
+nav {
+    background-color: rgba(15, 23, 42, 0.95);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding: 1rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    backdrop-filter: blur(10px);
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-color);
+    text-decoration: none;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: var(--primary-color);
+}
+
+.nav-links {
+    align-items: center;
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+    /* --- FIX PRO PERFEKTNÍ STŘED --- */
+    position: absolute;       /* Vytrhne element z běžného toku */
+    left: 50%;                /* Posune ho do poloviny šířky rodiče (navbaru) */
+    transform: translateX(-50%); /* Vrátí ho o polovinu jeho vlastní šířky zpět -> SKUTEČNÝ STŘED */
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-weight: 500;
+    transition: var(--transition);
+    position: relative;
+}
+
+.nav-links a:hover, .nav-links a.active {
+    color: var(--text-color);
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    background: var(--gradient);
+    bottom: -5px;
+    left: 0;
+    transition: var(--transition);
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+.btn-auth {
+    padding: 0.5rem 1.5rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: var(--transition);
+}
+
+.btn-login {
+    color: var(--text-color);
+    margin-right: 10px;
+}
+
+.btn-register {
+    background: var(--gradient);
+    color: white;
+    box-shadow: 0 4px 15px rgba(108, 92, 231, 0.4);
+}
+
+.btn-register:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(108, 92, 231, 0.6);
+}
+
+/* =========================================
+   3. DOMOVSKÁ STRÁNKA (HOME)
+   ========================================= */
+header.hero {
+    text-align: center;
+    padding: 8rem 2rem;
+    background: radial-gradient(circle at top, #1e293b 0%, var(--dark-bg) 70%);
+}
+
+.hero h1 {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+    background: var(--gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    color: var(--text-muted);
+    max-width: 600px;
+    margin: 0 auto 2.5rem auto;
+}
+
+.cta-button {
+    display: inline-block;
+    padding: 1rem 3rem;
+    background: var(--gradient);
+    color: white;
+    text-decoration: none;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    box-shadow: 0 5px 20px rgba(0, 123, 255, 0.4);
+    transition: var(--transition);
+    border: none;
+    cursor: pointer;
+}
+
+.cta-button:hover {
+    transform: scale(1.05);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 4rem 2rem;
+    flex: 1;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.card {
+    background-color: var(--card-bg);
+    padding: 2rem;
+    border-radius: 15px;
+    border: 1px solid rgba(255,255,255,0.05);
+    transition: var(--transition);
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    border-color: var(--secondary-color);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.card h3 {
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+}
+
+.card p {
+    color: var(--text-muted);
+}
+
+.icon-box {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    color: var(--primary-color);
+}
+
+/* =========================================
+   4. AUTENTIZACE (LOGIN / REGISTER)
+   ========================================= */
+.auth-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 80px);
+    padding: 2rem;
+}
+
+.auth-form {
+    background-color: var(--card-bg);
+    padding: 2.5rem;
+    border-radius: 15px;
+    width: 100%;
+    max-width: 450px;
+    border: 1px solid rgba(255,255,255,0.05);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+}
+
+.auth-form h2 {
+    text-align: center;
+    margin-bottom: 2rem;
+    color: var(--text-color);
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    background-color: var(--dark-bg);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px;
+    color: white;
+    font-size: 1rem;
+    outline: none;
+    transition: var(--transition);
+}
+
+.form-group input:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.2);
+}
+
+.auth-footer {
+    text-align: center;
+    margin-top: 1.5rem;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.auth-footer a {
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+.alert {
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+    text-align: center;
+    font-size: 0.9rem;
+}
+.alert-danger { background-color: rgba(220, 53, 69, 0.2); color: #ff6b6b; border: 1px solid #ff6b6b; }
+.alert-success { background-color: rgba(40, 167, 69, 0.2); color: #51cf66; border: 1px solid #51cf66; }
+
+/* =========================================
+   5. KATALOG PROCESORŮ (LAYOUT)
+   ========================================= */
+
+/* --- VS BAR (Zobrazení výběru nahoře) --- */
+.vs-bar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+    background: rgba(255,255,255,0.05);
+    padding: 1rem;
+    border-radius: 50px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.vs-slot {
+    flex: 1;
+    text-align: center;
+    padding: 0.5rem;
+    border-radius: 20px;
+    background: rgba(0,0,0,0.2);
+    min-width: 150px;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.vs-slot.filled {
+    background: rgba(0, 123, 255, 0.1);
+    color: white;
+    border: 1px solid var(--primary-color);
+    font-weight: bold;
+}
+
+/* Hlavní kontejner: Flexbox pro Sidebar vlevo a Grid vpravo */
+.catalog-container {
+    display: flex;
+    align-items: flex-start;
+    gap: 2rem;
+    max-width: 1400px;
+    margin: 2rem auto;
+    padding: 0 2rem;
+}
+
+/* --- NOVÝ DESIGN FILTRŮ (MODERN UI) --- */
+
+/* --- LEVÝ PANEL: KONTEJNER --- */
+.filter-sidebar {
+    width: 300px;            /* O něco širší pro lepší vzdušnost */
+    flex-shrink: 0;
+    background: linear-gradient(145deg, #1e293b, #162030); /* Jemný gradient pozadí */
+    padding: 2rem;           /* Více vnitřního prostoru */
+    border-radius: 20px;     /* Větší zaoblení */
+    border: 1px solid rgba(255,255,255,0.08); /* Jemnější okraj */
+    box-shadow: 0 15px 35px rgba(0,0,0,0.3);  /* Hloubka a stín */
+    
+    /* Sticky pozice */
+    position: sticky;
+    top: 100px;
+    z-index: 10;
+}
+
+/* Skupiny filtrů */
+.filter-group { 
+    margin-bottom: 2rem; /* Větší mezery mezi sekcemi */
+}
+
+/* Nadpisy sekcí (Hledat, Výrobce...) */
+.filter-group h4 { 
+    margin-bottom: 1.2rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-color);
+    position: relative;
+    padding-bottom: 10px;
+    border-bottom: none; /* Zrušíme starý border */
+}
+
+/* Nové moderní gradientní podtržení nadpisů */
+.filter-group h4::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 40px; /* Délka podtržení */
+    height: 3px;
+    background: var(--gradient); /* Použije tvůj hlavní gradient */
+    border-radius: 3px;
+}
+
+/* --- INPUT PRO HLEDÁNÍ --- */
+.filter-group input[type="text"] {
+    width: 100%;
+    padding: 1rem;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.1);
+    background: rgba(255,255,255,0.05); /* O něco světlejší než pozadí */
+    color: white;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+}
+
+.filter-group input[type="text"]:focus {
+    border-color: var(--primary-color);
+    background: rgba(0, 123, 255, 0.1); /* Jemně modré pozadí při aktivaci */
+    box-shadow: 0 0 15px rgba(0, 123, 255, 0.3); /* Záře */
+    outline: none;
+}
+
+/* --- CHECKBOXY (Výrobce, Socket) - KULATÝ DESIGN --- */
+.filter-option { 
+    display: flex; 
+    align-items: center; 
+    margin-bottom: 0.8rem; 
+    color: var(--text-muted); 
+    cursor: pointer; 
+    transition: all 0.2s;
+    padding: 2px 0;
+}
+
+.filter-option:hover {
+    color: white; /* Text zbělá */
+}
+
+/* Vlastní styl inputu */
+.filter-option input[type="checkbox"] { 
+    appearance: none;        /* Vypne výchozí hnusný čtvereček */
+    -webkit-appearance: none;
+    
+    width: 22px;             /* Velikost kolečka */
+    height: 22px;
+    border-radius: 50%;      /* Tady se dělá kouzlo - 50% = kruh */
+    
+    border: 2px solid rgba(255,255,255,0.3); /* Jemný okraj */
+    background-color: rgba(0,0,0,0.2);       /* Tmavé pozadí */
+    
+    margin-right: 12px; 
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    
+    /* Flexbox pro vycentrování fajfky uvnitř */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* --- STAV: ZAŠKRTNUTO (CHECKED) --- */
+.filter-option input[type="checkbox"]:checked {
+    background-color: var(--primary-color); /* Zmodrá */
+    border-color: var(--primary-color);
+    box-shadow: 0 0 10px rgba(0, 123, 255, 0.6); /* Přidá záři */
+    transform: scale(1.1); /* Malinko se zvětší */
+}
+
+/* --- FAJFKA UVNITŘ (Využívá FontAwesome) --- */
+.filter-option input[type="checkbox"]::after {
+    content: '\f00c';        /* Kód pro fajfku ve FontAwesome */
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    font-size: 12px;
+    color: white;
+    transform: scale(0);     /* Ve výchozím stavu je skrytá (zmenšená) */
+    transition: transform 0.2s ease-in-out;
+}
+
+/* Když je zaškrtnuto, fajfka se zvětší */
+.filter-option input[type="checkbox"]:checked::after {
+    transform: scale(1);
+}
+
+/* Hover efekt na samotné kolečko */
+.filter-option:hover input[type="checkbox"] {
+    border-color: var(--primary-color);
+}
+
+/* --- POSUVNÍK CENY (RANGE SLIDER) - Moderní vzhled --- */
+/* Obal pro cenu a hodnotu */
+.price-header {
+    display:flex; 
+    justify-content:space-between; 
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+/* Samotná hodnota ceny (to modré číslo) */
+#priceVal {
+    color: var(--primary-color);
+    font-weight: 800;
+    font-size: 1.2rem;
+    text-shadow: 0 0 10px rgba(0,123,255,0.4); /* Záře textu */
+}
+
+/* Stylizace samotné "kolejnice" posuvníku */
+input[type=range] {
+    width: 100%;
+    -webkit-appearance: none; /* Vypne základní vzhled prohlížeče */
+    background: rgba(255,255,255,0.1); /* Barva neaktivní části */
+    height: 6px;
+    border-radius: 5px;
+    outline: none;
+    margin: 10px 0;
+}
+
+/* Stylizace "čudlíku" (thumb) pro Chrome/Safari/Edge */
+input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 22px;
+    height: 22px;
+    background: var(--primary-color); /* Modrý střed */
+    border: 3px solid var(--card-bg); /* Ohraníčení barvou pozadí */
+    border-radius: 50%;
+    cursor: grab;
+    box-shadow: 0 0 15px rgba(0, 123, 255, 0.6); /* Výrazná záře */
+    transition: transform 0.2s;
+}
+
+/* Efekt při najetí na čudlík */
+input[type=range]::-webkit-slider-thumb:hover {
+    transform: scale(1.2); /* Zvětší se */
+}
+
+/* Stylizace "čudlíku" pro Firefox (pro jistotu) */
+input[type=range]::-moz-range-thumb {
+    width: 22px;
+    height: 22px;
+    background: var(--primary-color);
+    border: 3px solid var(--card-bg);
+    border-radius: 50%;
+    cursor: grab;
+    box-shadow: 0 0 15px rgba(0, 123, 255, 0.6);
+    transition: transform 0.2s;
+}
+
+/* --- TLAČÍTKA DOLE --- */
+.filter-sidebar .cta-button {
+    width: 100%;
+    padding: 1rem;
+    font-size: 1rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px -5px rgba(0, 123, 255, 0.5);
+}
+
+.filter-sidebar .cta-button:hover {
+    box-shadow: 0 10px 30px -5px rgba(0, 123, 255, 0.8);
+    transform: translateY(-3px);
+}
+
+/* Odkaz "Zrušit filtry" */
+.filter-sidebar a[href="procesory.php"] {
+    display: block;
+    text-align: center;
+    margin-top: 1.5rem;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    text-decoration: none;
+    opacity: 0.7;
+    transition: all 0.3s;
+}
+
+.filter-sidebar a[href="procesory.php"]:hover {
+    opacity: 1;
+    color: #ff6b6b; /* Červený nádech při najetí */
+    text-decoration: underline;
+}
+
+/* --- PRAVÝ PANEL: GRID PRODUKTŮ --- */
+.products-grid {
+    flex: 1;                 /* Zabere zbytek místa */
+    min-width: 0;            /* Zabrání přetečení Gridu z Flexboxu */
+    
+    display: grid;
+    /* FIX: minmax(0, 1fr) donutí sloupce být IDENTICKÉ */
+    grid-template-columns: repeat(3, minmax(0, 1fr)); 
+    gap: 1.5rem;
+}
+
+/* Karta produktu */
+.product-card {
+    background-color: var(--card-bg);
+    border-radius: 15px;
+    overflow: hidden;        /* Opravuje bílé rohy */
+    border: 1px solid rgba(255,255,255,0.05);
+    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+    height: 100%;            /* Stejná výška pro všechny karty */
+    width: 100%;             /* Drží plnou šířku sloupce */
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary-color);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+
+.product-header {
+    background: linear-gradient(to bottom, #2d3748, var(--card-bg));
+    padding: 1.5rem;
+    text-align: center;
+    position: relative;
+}
+
+.brand-badge {
+    position: absolute;
+    top: 10px; right: 10px;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    color: white;
+}
+.brand-intel { background-color: #0071c5; }
+.brand-amd { background-color: #ed1c24; }
+
+/* Obrázky v kartě */
+.product-icon {
+    height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.product-icon img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+.product-icon i {
+    font-size: 3rem;
+    color: var(--text-muted);
+}
+
+.product-body {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.product-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: var(--text-color);
+    line-height: 1.3;
+}
+
+.specs-list {
+    list-style: none;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+}
+.specs-list li {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    padding-bottom: 5px;
+}
+
+.price-tag {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+    display: block;
+}
+
+.btn-compare {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid var(--primary-color);
+    background: transparent;
+    color: var(--primary-color);
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    text-align: center;
+    text-decoration: none;
+    margin-top: auto;        /* Zarovná tlačítko dolů */
+}
+.btn-compare:hover {
+    background: var(--primary-color);
+    color: white;
+}
+
+/* =========================================
+   6. POROVNÁVAČ (COMPARATOR)
+   ========================================= */
+.compare-container {
+    max-width: 1000px;
+    margin: 3rem auto;
+    padding: 0 1rem;
+}
+
+.compare-header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.vs-badge {
+    background: var(--gradient);
+    width: 60px; height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 1.2rem;
+    box-shadow: 0 0 20px rgba(108, 92, 231, 0.5);
+    z-index: 2;
+}
+
+.product-preview {
+    background-color: var(--card-bg);
+    padding: 2rem;
+    border-radius: 15px;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.05);
+    flex: 1;
+    position: relative;
+}
+
+.product-preview h2 {
+    font-size: 1.1rem;
+    margin: 1rem 0;
+    font-weight: 700;
+}
+
+.product-preview .icon-box {
+    font-size: 3rem;
+    margin-bottom: 0.5rem;
+}
+
+/* Tabulka porovnání */
+.compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--card-bg);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.compare-table th, .compare-table td {
+    padding: 1.2rem;
+    text-align: center;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.compare-table th {
+    background-color: rgba(15, 23, 42, 0.8);
+    font-weight: 600;
+    color: var(--text-muted);
+    width: 33%; 
+}
+
+.compare-table td.label-col {
+    font-weight: bold;
+    color: var(--text-color);
+    background-color: rgba(255,255,255,0.02);
+}
+
+.winner {
+    color: #4ade80; /* Zelená */
+    font-weight: bold;
+}
+.winner::after {
+    content: '\f00c';
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    margin-left: 8px;
+    font-size: 0.8rem;
+}
+.loser {
+    color: var(--text-muted);
+    text-decoration: line-through;
+    opacity: 0.7;
+}
+
+/* =========================================
+   DETAIL PRODUKTU (product.php)
+   ========================================= */
+.product-detail-card {
+    background-color: var(--card-bg);
+    padding: 2.5rem;
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.08);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+
+.detail-header {
+    display: flex;
+    gap: 3rem;
+    align-items: center;
+}
+
+.detail-image {
+    width: 300px;
+    height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0,0,0,0.2);
+    border-radius: 20px;
+    padding: 2rem;
+    flex-shrink: 0;
+}
+
+.detail-image img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 10px 20px rgba(0,0,0,0.5));
+}
+
+.detail-image i {
+    font-size: 8rem;
+    color: var(--text-muted);
+}
+
+.detail-info h1 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+    line-height: 1.2;
+}
+
+.detail-price {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--primary-color);
+    margin: 1.5rem 0;
+}
+
+/* Grid pro specifikace */
+.specs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1.5rem;
+}
+
+.spec-item {
+    background: rgba(255,255,255,0.03);
+    padding: 1rem;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.05);
+}
+
+.spec-label {
+    display: block;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.spec-value {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+@media (max-width: 900px) {
+    .detail-header {
+        flex-direction: column;
+        text-align: center;
+    }
+    .detail-image {
+        width: 100%;
+        max-width: 300px;
+    }
+}
+
+/* =========================================
+   7. FOOTER A RESPONZIVITA
+   ========================================= */
+footer {
+    background-color: #0b1120;
+    text-align: center;
+    padding: 2rem;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-top: auto;
+}
+
+/* Responzivita pro mobily a tablety */
+@media (max-width: 1200px) {
+    .products-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 900px) {
+    .catalog-container {
+        flex-direction: column; /* Na mobilu pod sebe */
+    }
+    .filter-sidebar {
+        width: 100%;
+        position: static;
+        margin-bottom: 2rem;
+    }
+    .filter-sidebar form {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+    }
+    .filter-sidebar .cta-button {
+        grid-column: span 2;
+    }
+    .products-grid {
+        grid-template-columns: 1fr; /* Na mobilu 1 sloupec */
+    }
+}
